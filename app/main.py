@@ -1,7 +1,7 @@
 import database
 import yt_dlp
 import logging
-import app.processing as processing # Import the new module
+import processing # Import the new module
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -10,10 +10,10 @@ T90_CHANNEL_URL = "https://www.youtube.com/@T90Official"
 
 def discover_videos():
     """
-    Discovers all videos from the channel's main video list and stores them.
+    Discovers the last 10 videos from the channel's main video list and stores them.
     This ensures we have a record of every video, even if it's not in a playlist.
     """
-    logging.info("Discovering all uploaded videos...")
+    logging.info("Discovering the last 10 uploaded videos...")
     conn = database.get_db_connection()
     cursor = conn.cursor()
 
@@ -21,6 +21,7 @@ def discover_videos():
         'extract_flat': True,
         'quiet': True,
         'force_generic_extractor': True,
+        'playlistend': 3,
     }
 
     try:
@@ -80,7 +81,7 @@ def discover_playlists_and_link_videos():
                                     links_to_insert.append((video['id'], playlist_id))
                             
                             cursor.executemany(
-                                "INSERT OR IGIGNORE INTO video_playlists (video_id, playlist_id) VALUES (?, ?)",
+                                "INSERT OR IGNORE INTO video_playlists (video_id, playlist_id) VALUES (?, ?)",
                                 links_to_insert
                             )
                 conn.commit()

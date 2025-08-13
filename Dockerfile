@@ -18,8 +18,8 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the rest of the application's code into the container
-COPY ./app ./app
+COPY app/ .
 COPY config.ini .
 
 # Specify the command to run on container startup
-CMD ["python", "./app/main.py"]
+CMD ["python", "main.py"]
