@@ -1,0 +1,7 @@
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Local data and configuration
+/data/
+/config.ini
